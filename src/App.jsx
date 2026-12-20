@@ -1,5 +1,14 @@
 
+import { useState } from "react";
+
 function App() {
+  const [tytul, setTytul] = useState("");
+  const [rodzaj, setRodzaj] = useState("");
+
+  function dodajFilm() {
+    console.log("tytul: " + tytul + "; rodzaj: " + rodzaj);
+  }
+
   return (
     <div>
       <div className="mb-3">
@@ -10,6 +19,8 @@ function App() {
           type="text"
           id="tytulFilmu"
           className="form-control"
+          value={tytul}
+          onChange={(e) => setTytul(e.target.value)}
         />
       </div>
 
@@ -20,6 +31,8 @@ function App() {
         <select
           id="rodzajFilmu"
           className="form-select"
+          value={rodzaj}
+          onChange={(e) => setRodzaj(e.target.value)}
         >
           <option value=""></option>
           <option value="1">Komedia</option>
@@ -29,7 +42,11 @@ function App() {
         </select>
       </div>
 
-      <button type="button" className="btn btn-primary">
+      <button
+        type="button"
+        className="btn btn-primary"
+        onClick={dodajFilm}
+      >
         Dodaj
       </button>
     </div>
