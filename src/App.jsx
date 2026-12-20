@@ -2,17 +2,25 @@
 function App() {
   return (
     <div>
-      <div>
-        <label htmlFor="tytulFilmu">Tytuł filmu</label>
+      <div className="mb-3">
+        <label htmlFor="tytulFilmu" className="form-label">
+          Tytuł filmu
+        </label>
         <input
           type="text"
           id="tytulFilmu"
+          className="form-control"
         />
       </div>
 
-      <div>
-        <label htmlFor="rodzajFilmu">Rodzaj</label>
-        <select id="rodzajFilmu">
+      <div className="mb-3">
+        <label htmlFor="rodzajFilmu" className="form-label">
+          Rodzaj
+        </label>
+        <select
+          id="rodzajFilmu"
+          className="form-select"
+        >
           <option value=""></option>
           <option value="1">Komedia</option>
           <option value="2">Obyczajowy</option>
@@ -21,7 +29,9 @@ function App() {
         </select>
       </div>
 
-      <button type="button">Dodaj</button>
+      <button type="button" className="btn btn-primary">
+        Dodaj
+      </button>
     </div>
   );
 }
